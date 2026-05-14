@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolution Cheat Sheet — Page 1: Evolution</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Trebuchet MS', 'Lucida Sans', sans-serif;
+    background: #f4f4f0;
+    color: #1a1a1a;
+    line-height: 1.4;
+    padding: 20px 16px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── TITLE ─────────────────────────────────── */
+  .title-bar {
+    background: #1a1a1a;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .title-bar h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .title-bar .sub {
+    font-size: 13px;
+    color: #d0d0d0;
+    font-weight: normal;
+  }
+
+  /* ── CONTROLS ──────────────────────────────── */
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    background: white;
+    border: 1.5px solid #888;
+    padding: 6px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: #fff176;
+    border-color: #1a1a1a;
+  }
+
+  /* ── SECTION HEADER (CATEGORY BAR) ─────────── */
+  .category {
+    background: #1a1a1a;
+    color: white;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 15px;
+    margin: 18px 0 10px 0;
+    border-radius: 3px;
+    letter-spacing: 0.4px;
+  }
+
+  /* ── EXPANDABLE TERM CARD ──────────────────── */
+  details {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  details[open] {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-color: #999;
+  }
+
+  summary {
+    cursor: pointer;
+    padding: 10px 14px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  summary:hover { background: #fafafa; }
+  summary::-webkit-details-marker { display: none; }
+
+  .chevron {
+    display: inline-block;
+    width: 12px;
+    color: #888;
+    transition: transform 0.2s;
+    font-size: 11px;
+  }
+  details[open] .chevron { transform: rotate(90deg); }
+
+  .term-pill {
+    background: #fff176;
+    padding: 2px 10px;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 2px;
+  }
+  summary .quick {
+    color: #555;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .term-body {
+    padding: 0 14px 14px 36px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .term-body p { margin-bottom: 8px; }
+  .term-body b { color: #1a1a1a; }
+
+  .arrow-note {
+    margin-left: 0;
+    padding-left: 18px;
+    position: relative;
+    color: #333;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+  }
+  .arrow-note::before {
+    content: "↳";
+    position: absolute;
+    left: 0;
+    color: #888;
+  }
+
+  .ex {
+    color: #666;
+    font-style: italic;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* ── BOXES ─────────────────────────────────── */
+  .dashed-box {
+    background: #f0f0e8;
+    border: 1.5px dashed #888;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 3px;
+  }
+  .dashed-box-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 13.5px;
+    border-bottom: 1px solid #888;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  .dashed-box ul {
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .dashed-box ul li { margin-bottom: 3px; }
+
+  .gray-box {
+    background: #e8e8e0;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 3px;
+  }
+  .gray-box-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+  }
+  .gray-box ul {
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .key-rule {
+    background: #fffae6;
+    border-left: 4px solid #f5b800;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    margin: 8px 0;
+    border-radius: 0 3px 3px 0;
+  }
+  .key-rule b { color: #b88600; }
+
+  /* ── EVIDENCE GRID ─────────────────────────── */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .ev-card {
+    background: #fafaf6;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+  .ev-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .ev-name {
+    font-weight: bold;
+    font-size: 14.5px;
+    color: #1a1a1a;
+  }
+  .ev-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ev-img {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  .ev-img img { max-width: 100%; height: auto; display: block; }
+  .ev-img svg { width: 100%; height: auto; max-height: 220px; }
+  .ev-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .ev-desc .label {
+    font-weight: bold;
+    color: #1a1a1a;
+  }
+
+  /* ── CLADOGRAM ─────────────────────────────── */
+  .cladogram {
+    background: #fafaf6;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 3px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .cladogram svg { max-width: 100%; height: auto; }
+  .cladogram-caption {
+    font-size: 12.5px;
+    color: #555;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* ── SELECTION TYPES ───────────────────────── */
+  .selection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .sel-card {
+    text-align: center;
+    border: 1px solid #aaa;
+    padding: 8px;
+    border-radius: 4px;
+    background: #fafaf6;
+  }
+  .sel-card .sel-name {
+    font-weight: bold;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .sel-card .sel-desc {
+    font-size: 12px;
+    color: #444;
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .selection-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ── 2-COL FOR SPECIATION ──────────────────── */
+  .two-col-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) {
+    .two-col-box {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ── FOOTER ────────────────────────────────── */
+  .footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid #ccc;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* ── CHECK YOURSELF SECTION ─────────────────── */
+  details.check-yourself {
+    background: #eaf4ea;
+    border: 1.5px solid #5a8a5a;
+    border-radius: 4px;
+    margin: 10px 0 18px 0;
+  }
+  details.check-yourself summary {
+    background: transparent;
+  }
+  details.check-yourself summary:hover {
+    background: rgba(90, 138, 90, 0.08);
+  }
+  details.check-yourself .check-pill {
+    background: #5a8a5a;
+    color: white;
+    padding: 3px 12px;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 2px;
+    letter-spacing: 0.3px;
+  }
+  details.check-yourself .chevron {
+    color: #5a8a5a;
+  }
+  details.check-yourself summary .quick {
+    color: #3a5a3a;
+  }
+
+  .practice-q {
+    background: white;
+    border: 1px solid #c0d4c0;
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .q-label {
+    display: inline-block;
+    background: #5a8a5a;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+  }
+  .q-stem {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .q-stem b { color: #1a1a1a; }
+  .q-choices {
+    margin: 6px 0 10px 0;
+    padding-left: 0;
+    list-style: none;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .q-choices li {
+    padding: 8px 10px 8px 36px;
+    position: relative;
+    border: 1.5px solid #d0d0d0;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .q-choices li:hover {
+    border-color: #5a8a5a;
+    background: #f4f9f4;
+  }
+  .q-choices li::before {
+    content: attr(data-letter);
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #e8e8e0;
+    color: #333;
+    font-weight: bold;
+    font-size: 11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    transition: all 0.15s;
+  }
+  .q-choices li.selected-correct {
+    border-color: #2a8a2a;
+    background: #d4f0d4;
+    cursor: default;
+  }
+  .q-choices li.selected-correct::before {
+    background: #2a8a2a;
+    color: white;
+  }
+  .q-choices li.selected-correct::after {
+    content: "✓";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #2a8a2a;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .q-choices li.selected-wrong {
+    border-color: #c43030;
+    background: #f5d4d4;
+    cursor: default;
+  }
+  .q-choices li.selected-wrong::before {
+    background: #c43030;
+    color: white;
+  }
+  .q-choices li.selected-wrong::after {
+    content: "✗";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #c43030;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .q-choices li.show-correct {
+    border-color: #2a8a2a;
+    background: #e8f5e8;
+    cursor: default;
+  }
+  .q-choices li.show-correct::before {
+    background: #2a8a2a;
+    color: white;
+  }
+  .q-choices li.disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .q-choices.answered li:not(.selected-correct):not(.selected-wrong):not(.show-correct) {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .q-choices.answered li:not(.selected-correct):not(.selected-wrong):not(.show-correct):hover {
+    border-color: #d0d0d0;
+    background: white;
+  }
+
+  .try-again-btn {
+    background: white;
+    border: 1.5px solid #888;
+    color: #333;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    margin-top: 6px;
+    transition: all 0.15s;
+  }
+  .try-again-btn:hover {
+    background: #f0f0e8;
+    border-color: #555;
+  }
+
+  .answer {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #f4f9f4;
+    border-left: 4px solid #5a8a5a;
+    border-radius: 0 3px 3px 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .answer.shown { display: block; }
+  .answer .correct {
+    font-weight: bold;
+    color: #2a5a2a;
+  }
+  .answer .why {
+    margin-top: 6px;
+    color: #333;
+  }
+  .answer .trap {
+    margin-top: 6px;
+    color: #8a4a2a;
+    font-style: italic;
+    font-size: 12.5px;
+  }
+  .answer .trap b { color: #6a3010; font-style: normal; }
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>Evolution Cheat Sheet</h1>
+  <div class="sub">Evolution: Common Ancestry · Natural Selection · Speciation · Extinction</div>
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="expandAll()">▾ Expand All</button>
+  <button class="ctrl-btn" onclick="collapseAll()">▸ Collapse All</button>
+</div>
+
+<!-- ════════════════ COMMON ANCESTRY ════════════════ -->
+<div class="category">COMMON ANCESTRY</div>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">Common Ancestor</span>
+    <span class="quick">An older species that two living species both came from.</span>
+  </summary>
+  <div class="term-body">
+    <p>A <b>common ancestor</b> is an older species that two or more living species evolved from. All life on Earth shares common ancestors going back in time.</p>
+    <div class="arrow-note">The <b>more recently</b> two species shared an ancestor, the more <b>closely related</b> they are.</div>
+    <div class="ex">ex.) Humans and chimpanzees shared a common ancestor about 6 million years ago. Humans and fish shared one over 400 million years ago.</div>
+  </div>
+</details>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">Cladogram</span>
+    <span class="quick">A tree diagram showing how species are related.</span>
+  </summary>
+  <div class="term-body">
+    <p>A <b>cladogram</b> (or phylogenetic tree) shows evolutionary relationships between species.</p>
+    <div class="arrow-note">The <b>most recent common ancestor</b> of two species = the closest branch point (node) where they meet, reading <b>back in time</b>.</div>
+    <div class="arrow-note">Two species sharing a more recent node = <b>more closely related</b>.</div>
+
+    <div class="cladogram">
+      <img src="images/image1.jpg" alt="Cladogram showing common ancestors of four species" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+    </div>
+
+    <div class="key-rule" style="margin-top:10px;">
+      <b>How to find "most closely related":</b> Trace each species back. The pair that meets at the <b>most recent (closest)</b> node is most closely related.
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">Evidence for Evolution</span>
+    <span class="quick">5 main types of evidence supporting common ancestry.</span>
+  </summary>
+  <div class="term-body">
+    <p>Scientists use multiple lines of evidence to support common ancestry:</p>
+
+    <div class="evidence-grid">
+
+      <!-- HOMOLOGOUS -->
+      <div class="ev-card">
+        <div class="ev-card-header">
+          <span class="ev-name">1. Homologous Structures</span>
+        </div>
+        <div class="ev-content">
+          <div class="ev-img">
+            <img src="images/image2.jpg" alt="Homologous structures: human arm, cheetah leg, whale flipper, and bat wing showing same underlying bone structure in different colors">
+          </div>
+          <div class="ev-desc">
+            <p><span class="label">Same basic bone structure</span>, used for <b>different functions</b>.</p>
+            <p class="ex">ex.) The bones in a human arm, cheetah leg, whale flipper, and bat wing all have the same underlying pattern — one upper bone, two lower bones, wrist bones, then digits. They were inherited from a shared ancestor and modified over time for different uses.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VESTIGIAL -->
+      <div class="ev-card">
+        <div class="ev-card-header">
+          <span class="ev-name">2. Vestigial Structures</span>
+        </div>
+        <div class="ev-content">
+          <div class="ev-img">
+            <img src="images/image3.jpg" alt="Whale skeleton with vestigial pelvic bone highlighted">
+          </div>
+          <div class="ev-desc">
+            <p><span class="label">Reduced body parts with little or no function</span> — leftover from an ancestor.</p>
+            <p class="ex">ex.) Whales have <b>pelvic (hip) bones</b> even though they have no legs. This suggests whales evolved from a four-legged ancestor that lived on land. Other examples: human appendix, human tailbone, wings on flightless birds.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOLECULAR -->
+      <div class="ev-card">
+        <div class="ev-card-header">
+          <span class="ev-name">3. Molecular / DNA Evidence</span>
+        </div>
+        <div class="ev-content">
+          <div class="ev-img">
+            <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+              <!-- Table -->
+              <rect x="10" y="10" width="260" height="90" fill="#fff" stroke="#333" stroke-width="1"/>
+              <line x1="10" y1="30" x2="270" y2="30" stroke="#333" stroke-width="1"/>
+              <line x1="120" y1="10" x2="120" y2="100" stroke="#333" stroke-width="1"/>
+              <!-- Header -->
+              <text x="40" y="24" font-size="9" font-weight="bold" fill="#222" font-family="Arial">Organism</text>
+              <text x="150" y="24" font-size="9" font-weight="bold" fill="#222" font-family="Arial">DNA Sequence</text>
+              <!-- Rows -->
+              <line x1="10" y1="48" x2="270" y2="48" stroke="#ccc"/>
+              <line x1="10" y1="65" x2="270" y2="65" stroke="#ccc"/>
+              <line x1="10" y1="82" x2="270" y2="82" stroke="#ccc"/>
+              <text x="20" y="43" font-size="9" fill="#222" font-family="Arial">Human</text>
+              <text x="130" y="43" font-size="9" fill="#222" font-family="monospace">AAG GAC TGG CGG</text>
+              <text x="20" y="60" font-size="9" fill="#222" font-family="Arial">Chimp</text>
+              <text x="130" y="60" font-size="9" fill="#222" font-family="monospace">AA<tspan fill="#e63946" font-weight="bold">A</tspan> GAC TGG CGG</text>
+              <text x="20" y="77" font-size="9" fill="#222" font-family="Arial">Mouse</text>
+              <text x="130" y="77" font-size="9" fill="#222" font-family="monospace">AAG <tspan fill="#e63946" font-weight="bold">CTA</tspan> TGG <tspan fill="#e63946" font-weight="bold">AAG</tspan></text>
+              <text x="20" y="94" font-size="9" fill="#222" font-family="Arial">Fish</text>
+              <text x="130" y="94" font-size="9" fill="#222" font-family="monospace"><tspan fill="#e63946" font-weight="bold">GG</tspan>G <tspan fill="#e63946" font-weight="bold">TT</tspan>C <tspan fill="#e63946" font-weight="bold">AA</tspan>G <tspan fill="#e63946" font-weight="bold">TT</tspan>G</text>
+            </svg>
+          </div>
+          <div class="ev-desc">
+            <p><span class="label">Compare DNA or amino acid sequences</span> between species.</p>
+            <div class="key-rule" style="margin-top:6px;">
+              <b>KEY RULE:</b> Fewer differences = more closely related = more recent common ancestor.
+            </div>
+            <p class="ex">ex.) Human and chimp DNA differs by ~1%. Human and mouse differs by ~15%. So humans share a more recent common ancestor with chimps than with mice.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMBRYOLOGICAL -->
+      <div class="ev-card">
+        <div class="ev-card-header">
+          <span class="ev-name">4. Embryological Evidence</span>
+        </div>
+        <div class="ev-content">
+          <div class="ev-img">
+            <img src="images/image4.jpg" alt="Comparison of fish, bird, reptile, and mammal embryos showing similar early developmental forms">
+          </div>
+          <div class="ev-desc">
+            <p><span class="label">Closely related species look very similar as embryos</span>, even if their adult forms look different.</p>
+            <p class="ex">ex.) Fish, bird, reptile, and mammal embryos all look very similar in early stages — sharing features like <b>gill arches</b> and a <b>tail</b> — suggesting a shared ancestor.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOSSIL -->
+      <div class="ev-card">
+        <div class="ev-card-header">
+          <span class="ev-name">5. Fossil Record</span>
+        </div>
+        <div class="ev-content">
+          <div class="ev-img" style="flex-direction:column; gap:14px;">
+            <div style="width:100%;">
+              <div style="text-align:center; font-size:12.5px; font-weight:bold; color:#1a1a1a; margin-bottom:6px;">Fish → Tetrapod Transition</div>
+              <img src="images/image5.jpg" alt="Fossil transition from Eusthenopteron (fish) to Tiktaalik to Ichthyostega showing evolution from fish to four-legged land animals">
+            </div>
+            <div style="width:100%;">
+              <div style="text-align:center; font-size:12.5px; font-weight:bold; color:#1a1a1a; margin-bottom:6px;">Dinosaur → Bird Transition</div>
+              <img src="images/image6.jpg" alt="Fossil transition from Velociraptor to Archaeopteryx to Yanornis showing evolution from feathered dinosaurs to modern birds, with Archaeopteryx fossil below">
+            </div>
+          </div>
+          <div class="ev-desc">
+            <p><span class="label">Transitional fossils</span> show one group changing into another over time.</p>
+            <p class="ex">ex.) <i>Tiktaalik</i> (375 mya) shows features of both fish (gills, scales) and four-legged land animals (wrist bones, neck) — evidence that tetrapods evolved from fish. <i>Archaeopteryx</i> (155–150 mya) shows features of both dinosaurs (teeth, claws, long tail) and birds (feathers, wings) — evidence that birds evolved from dinosaurs.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</details>
+
+<details class="check-yourself">
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="check-pill">✓ Check Yourself</span>
+    <span class="quick">3 practice questions on common ancestry.</span>
+  </summary>
+  <div class="term-body">
+
+    <!-- Q1: Cladogram reading -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 1 · CLADOGRAM</div>
+      <div class="q-stem">Use the cladogram below. Which two species share the <b>most recent common ancestor</b>?</div>
+      <div style="text-align:center; background:#fafaf6; border:1px solid #ddd; border-radius:3px; padding:8px; margin:6px 0;">
+        <svg width="340" height="150" viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#222" stroke-width="2" fill="none" stroke-linecap="round">
+            <line x1="15" y1="75" x2="50" y2="75"/>
+            <line x1="50" y1="75" x2="50" y2="125"/>
+            <line x1="50" y1="75" x2="50" y2="30"/>
+            <line x1="50" y1="125" x2="260" y2="125"/>
+            <line x1="50" y1="30" x2="100" y2="30"/>
+            <line x1="100" y1="30" x2="100" y2="55"/>
+            <line x1="100" y1="30" x2="100" y2="10"/>
+            <line x1="100" y1="10" x2="260" y2="10"/>
+            <line x1="100" y1="55" x2="150" y2="55"/>
+            <line x1="150" y1="55" x2="150" y2="40"/>
+            <line x1="150" y1="55" x2="150" y2="75"/>
+            <line x1="150" y1="40" x2="260" y2="40"/>
+            <line x1="150" y1="75" x2="260" y2="75"/>
+          </g>
+          <circle cx="50" cy="75" r="5" fill="#e63946"/>
+          <circle cx="100" cy="30" r="5" fill="#e63946"/>
+          <circle cx="150" cy="55" r="5" fill="#e63946"/>
+          <text x="265" y="14" font-size="12" fill="#222">Salamander</text>
+          <text x="265" y="44" font-size="12" fill="#222">Lizard</text>
+          <text x="265" y="79" font-size="12" fill="#222">Crocodile</text>
+          <text x="265" y="129" font-size="12" fill="#222">Frog</text>
+        </svg>
+      </div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'B')">Salamander and Frog</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'B')">Lizard and Crocodile</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'B')">Salamander and Lizard</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'B')">Frog and Crocodile</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: B — Lizard and Crocodile</div>
+        <div class="why"><b>Why:</b> Trace each pair back. Lizard and Crocodile meet at the closest node (the rightmost red dot). The closer the node, the more recent the common ancestor.</div>
+        <div class="trap"><b>Common trap:</b> Don't pick a pair just because their labels are next to each other on the diagram. Look at where the lines actually connect.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q2: Amino acid table -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 2 · MOLECULAR EVIDENCE</div>
+      <div class="q-stem">The table shows the number of amino acid differences between a <b>chicken</b> and four other animals for the same protein. Which animal is the chicken <b>most closely related to</b>?</div>
+      <div style="display:flex; justify-content:center; margin:8px 0;">
+        <table style="border-collapse:collapse; font-size:13px;">
+          <thead>
+            <tr style="background:#e8e8e0;">
+              <th style="border:1px solid #888; padding:5px 14px;">Animal compared</th>
+              <th style="border:1px solid #888; padding:5px 14px;">Amino acid differences</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="border:1px solid #888; padding:5px 14px;">Chicken and turkey</td><td style="border:1px solid #888; padding:5px 14px; text-align:center;">3</td></tr>
+            <tr><td style="border:1px solid #888; padding:5px 14px;">Chicken and snake</td><td style="border:1px solid #888; padding:5px 14px; text-align:center;">18</td></tr>
+            <tr><td style="border:1px solid #888; padding:5px 14px;">Chicken and frog</td><td style="border:1px solid #888; padding:5px 14px; text-align:center;">23</td></tr>
+            <tr><td style="border:1px solid #888; padding:5px 14px;">Chicken and tuna</td><td style="border:1px solid #888; padding:5px 14px; text-align:center;">31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'D')">Tuna</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'D')">Frog</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'D')">Snake</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'D')">Turkey</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: D — Turkey</div>
+        <div class="why"><b>Why:</b> <b>Fewer differences = more closely related.</b> Turkey has only 3 amino acid differences from the chicken — the fewest of any animal in the table. That means chicken and turkey share the most recent common ancestor.</div>
+        <div class="trap"><b>Common trap:</b> Don't pick the animal with the <i>most</i> differences. More differences = more distantly related. The numbers measure how <i>different</i> the proteins are, not how similar.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q3: Identifying evidence category -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 3 · CATEGORY OF EVIDENCE</div>
+      <div class="q-stem">The <b>human appendix</b> is a small pouch attached to the large intestine. It has little or no function in humans, but in some other animals (like rabbits) the same structure helps digest tough plant material. The human appendix is best classified as evidence of evolution from which category?</div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'B')">Homologous structure</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'B')">Vestigial structure</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'B')">Embryological evidence</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'B')">Molecular evidence</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: B — Vestigial structure</div>
+        <div class="why"><b>Why:</b> A vestigial structure is a body part that has <b>reduced or no function</b> in a species but was useful in an ancestor. The human appendix fits — it's a leftover from an ancestor that ate more plant material. Just like the whale's pelvic bones .</div>
+        <div class="trap"><b>Common trap:</b> Don't confuse vestigial with homologous. <b>Homologous</b> structures still have a function (whale flipper, bat wing, human arm — all used for movement). <b>Vestigial</b> structures have <i>lost</i> their function.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ NATURAL SELECTION ════════════════ -->
+<div class="category">NATURAL SELECTION</div>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">Natural Selection</span>
+    <span class="quick">Helpful traits survive and pass on; unhelpful ones die out.</span>
+  </summary>
+  <div class="term-body">
+    <p><b>Natural selection</b> is the process where individuals with helpful traits survive, reproduce, and pass those traits to offspring — so over generations, the helpful traits become more common in the population.</p>
+
+    <div class="ev-img" style="margin: 10px 0;">
+      <img src="images/image7.jpg" alt="Natural selection illustrated with beetles on a leaf: variation (green and brown beetles), selection (lizard catches the brown beetle that stands out), result (population becomes mostly green)">
+    </div>
+
+    <div class="dashed-box">
+      <div class="dashed-box-title">3 Conditions Required for Natural Selection</div>
+      <ul>
+        <li><b>Variation</b> — individuals in the population have different versions of a trait.</li>
+        <li><b>Heritable</b> — the trait is genetic and can be passed from parents to offspring.</li>
+        <li><b>Differential survival/reproduction</b> — some versions of the trait help individuals survive and reproduce more than others.</li>
+      </ul>
+    </div>
+
+    <div class="gray-box">
+      <div class="gray-box-title">Traits + Environment → Changes in a Species</div>
+      <ul>
+        <li>Traits that <b>help</b> survival/reproduction become <b>more common</b>.</li>
+        <li>Traits that <b>don't help</b> become <b>less common</b>.</li>
+        <li>The "fittest" individuals are the ones <b>best suited to that specific environment</b> — not necessarily the strongest or biggest.</li>
+      </ul>
+    </div>
+
+    <div class="ex">ex.) Rock pocket mice — on dark lava rock, dark-furred mice are camouflaged and survive to reproduce; light-furred mice get eaten by hawks. Over time, dark fur becomes more common.</div>
+  </div>
+</details>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">3 Types of Natural Selection</span>
+    <span class="quick">Stabilizing, directional, disruptive.</span>
+  </summary>
+  <div class="term-body">
+    <p>Natural selection can push a trait in three different directions, depending on which traits are favored:</p>
+
+    <div class="selection-grid">
+      <div class="sel-card">
+        <div class="sel-name">Stabilizing</div>
+        <svg width="90" height="60" viewBox="0 0 90 60">
+          <path d="M 8 55 Q 45 -8 82 55" stroke="#bbb" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+          <path d="M 20 55 Q 45 8 70 55" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+          <line x1="5" y1="55" x2="85" y2="55" stroke="#666" stroke-width="1"/>
+        </svg>
+        <div class="sel-desc"><b>Middle</b> trait favored. Both extremes selected against. Average wins.</div>
+      </div>
+      <div class="sel-card">
+        <div class="sel-name">Directional</div>
+        <svg width="90" height="60" viewBox="0 0 90 60">
+          <path d="M 8 55 Q 45 -5 82 55" stroke="#bbb" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+          <path d="M 25 55 Q 60 -2 82 55" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+          <line x1="5" y1="55" x2="85" y2="55" stroke="#666" stroke-width="1"/>
+        </svg>
+        <div class="sel-desc"><b>One extreme</b> favored. Whole curve shifts to one side.</div>
+      </div>
+      <div class="sel-card">
+        <div class="sel-name">Disruptive</div>
+        <svg width="90" height="60" viewBox="0 0 90 60">
+          <path d="M 8 55 Q 45 -5 82 55" stroke="#bbb" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+          <path d="M 10 55 Q 22 5 38 55" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+          <path d="M 52 55 Q 68 5 80 55" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
+          <line x1="5" y1="55" x2="85" y2="55" stroke="#666" stroke-width="1"/>
+        </svg>
+        <div class="sel-desc"><b>Both extremes</b> favored. Middle selected against.</div>
+      </div>
+    </div>
+
+    <div class="ev-img" style="margin: 10px 0;">
+      <img src="images/image8.jpg" alt="Stabilizing selection example: human birth weight. Babies near the average (7.5 pounds) survive at higher rates than very low or very high birth weight babies, narrowing the population curve.">
+    </div>
+
+    <div class="key-rule">
+      <b>Stabilizing example:</b> Human <b>birth weight</b> — babies near the average (~7.5 lbs) survive at higher rates. Both very low and very high birth weights have higher risk of complications → middle is favored → <b>stabilizing selection</b>.
+    </div>
+
+    <div class="ev-img" style="margin: 10px 0;">
+      <img src="images/image9.jpg" alt="Directional selection example: finch beak size shifts toward larger beaks during droughts when only tough, large seeds are available.">
+    </div>
+
+    <div class="key-rule">
+      <b>Directional example:</b> Galápagos <b>finch beak size</b> — during droughts, small seeds are scarce. Finches with larger beaks can crack tough, large seeds and survive better. Over time, the whole population shifts toward larger beaks → <b>directional selection</b>.
+    </div>
+
+    <div class="ev-img" style="margin: 10px 0;">
+      <img src="images/image10.jpg" alt="Disruptive selection example: rock pocket mouse fur color. Both light and dark fur are favored on different backgrounds, while intermediate-colored mice are visible on both and get eaten, creating a bimodal population.">
+    </div>
+
+    <div class="key-rule">
+      <b>Disruptive example:</b> Rock pocket mice living on both light sand AND dark lava rock — both light and dark fur are favored (camouflage in different spots), but medium-colored mice stand out everywhere → <b>disruptive selection</b>.
+    </div>
+  </div>
+</details>
+
+<details class="check-yourself">
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="check-pill">✓ Check Yourself</span>
+    <span class="quick">3 practice questions on natural selection.</span>
+  </summary>
+  <div class="term-body">
+
+    <!-- Q1: Conditions for natural selection -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 1 · CONDITIONS</div>
+      <div class="q-stem">A population of green lizards lives on a tropical island. A hurricane brings a new predator — a brown owl that hunts during the day. Over time, lizards with slightly darker scales (closer to the bark color of trees) survive better and have more offspring. <b>Which condition is required for natural selection to act on this population?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'C')">All lizards in the population have identical scale color.</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'C')">The owls eat every lizard they see, regardless of color.</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'C')">There is variation in scale color, and the trait is heritable.</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'C')">The lizards migrate to a new island every year.</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: C — Variation in scale color, and the trait is heritable</div>
+        <div class="why"><b>Why:</b> Natural selection requires <b>three conditions</b>: (1) variation in the population, (2) the trait must be heritable (passed to offspring), and (3) differential survival/reproduction. C covers the first two; the scenario itself gives you the third (some lizards survive better).</div>
+        <div class="trap"><b>Common trap:</b> A says lizards are identical — but if there's no variation, natural selection can't happen. There has to be <i>differences</i> for selection to act on.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q2: Reading fur color data -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 2 · READING DATA</div>
+      <div class="q-stem">A population of beetles is studied over 20 years. The data shows that the number of <b>green</b> beetles has steadily increased while the number of <b>brown</b> beetles has steadily decreased. The beetles live on green leaves where birds hunt them. <b>What does this data best support?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'B')">Brown beetles changed their color into green over time.</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'B')">Green beetles have a survival advantage because they are camouflaged from birds.</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'B')">The birds prefer the taste of brown beetles.</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'B')">Beetle color has no effect on survival.</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: B — Green beetles have a survival advantage from camouflage</div>
+        <div class="why"><b>Why:</b> When a trait becomes <b>more common</b> over time, that trait gave individuals a survival or reproductive <b>advantage</b>. Green beetles blend in with the green leaves and avoid being eaten → they survive and reproduce more → green becomes more common.</div>
+        <div class="trap"><b>Common trap:</b> A is wrong because <b>individual organisms don't change their traits to adapt.</b> Brown beetles stay brown their whole life. What changes is the <i>proportion</i> of green vs. brown beetles in the population as the better-camouflaged ones survive.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q3: Identifying type of selection -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 3 · TYPE OF SELECTION</div>
+      <div class="q-stem">A species of bird lays eggs of varying sizes. Eggs that are <b>too small</b> hatch chicks too weak to survive. Eggs that are <b>too large</b> are too heavy for parents to incubate properly. <b>Medium-sized eggs</b> hatch the most successful chicks. <b>What type of natural selection is happening?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'A')">Stabilizing selection</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'A')">Directional selection</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'A')">Disruptive selection</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'A')">Artificial selection</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: A — Stabilizing selection</div>
+        <div class="why"><b>Why:</b> Both <b>extremes</b> (too small AND too large) are selected against, and the <b>middle</b> trait is favored. That's the definition of stabilizing selection. Same pattern as human birth weight.</div>
+        <div class="trap"><b>Common trap:</b> Disruptive selection is the <i>opposite</i> — it favors both extremes and selects against the middle. Always check: <b>is the middle being favored or selected against?</b></div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ SPECIATION ════════════════ -->
+<div class="category">SPECIATION</div>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">Species</span>
+    <span class="quick">A group that can mate and produce fertile offspring.</span>
+  </summary>
+  <div class="term-body">
+    <p>A <b>species</b> is a group of organisms that can mate with each other and produce <b>fertile</b> offspring.</p>
+    <div class="arrow-note">If two organisms <b>can't</b> produce fertile offspring in the wild, they are considered <b>different species</b>.</div>
+    <div class="ex">ex.) A horse and donkey can mate and produce a mule, but mules are sterile (not fertile). So horses and donkeys are different species.</div>
+  </div>
+</details>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">Speciation</span>
+    <span class="quick">One species becoming two or more.</span>
+  </summary>
+  <div class="term-body">
+    <p><b>Speciation</b> is the process of one species splitting into two or more separate species.</p>
+    <div class="arrow-note">Happens when groups become <b>reproductively isolated</b> — they no longer mate &amp; produce fertile offspring together.</div>
+    <div class="arrow-note">When this happens, <b>gene flow</b> (the sharing of genes between groups) stops, and the groups evolve independently.</div>
+
+    <div class="ev-img" style="margin: 10px 0;">
+      <img src="images/image11.jpg" alt="Diagram comparing allopatric speciation (physical separation by mountain) and sympatric speciation (no physical separation)">
+    </div>
+
+    <div class="dashed-box">
+      <div class="dashed-box-title">2 Types of Speciation</div>
+      <div class="two-col-box">
+        <div>
+          <b>Allopatric</b> ("apart")<br>
+          Groups become separated by a <b>physical barrier</b>, preventing them from mating.
+          <div class="ex">ex.) A mountain range, an ocean, an island, a river.</div>
+        </div>
+        <div>
+          <b>Sympatric</b> ("same place")<br>
+          Groups live in the same area but stop reproducing together for other reasons.
+          <div class="ex">ex.) <b>Temporal isolation</b> — different breeding seasons. <b>Behavioral isolation</b> — different mating behaviors or songs.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="key-rule">
+      <b>Quick examples:</b><br>
+      • Snakes separated by mountains → geographic isolation → <b>allopatric</b> speciation.<br>
+      • Toads in the same pond breeding in different months → <b>temporal</b> isolation → <b>sympatric</b> speciation.<br>
+      • Crickets with flat wings can't sing the same songs → <b>behavioral</b> isolation → <b>sympatric</b> speciation.
+    </div>
+  </div>
+</details>
+
+<details class="check-yourself">
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="check-pill">✓ Check Yourself</span>
+    <span class="quick">3 practice questions on speciation.</span>
+  </summary>
+  <div class="term-body">
+
+    <!-- Q1: Identifying type of speciation -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 1 · TYPE OF SPECIATION</div>
+      <div class="q-stem">A river changes course and divides a population of frogs into two groups that can no longer reach each other. Over thousands of years, the two groups evolve into separate species. <b>What type of speciation is this an example of?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'B')">Sympatric speciation (behavioral isolation)</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'B')">Allopatric speciation (geographic isolation)</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'B')">Sympatric speciation (temporal isolation)</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'B')">No speciation — they are still the same species</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: B — Allopatric speciation (geographic isolation)</div>
+        <div class="why"><b>Why:</b> A river is a <b>physical barrier</b> that separates the two groups, preventing them from mating. Physical separation = <b>allopatric</b> speciation.</div>
+        <div class="trap"><b>Common trap:</b> Don't pick sympatric just because the frogs are the same species. <b>Allopatric</b> needs a physical barrier (river, mountain, ocean). <b>Sympatric</b> means same location, but isolated by behavior, timing, or other non-physical factors.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q2: Species definition -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 2 · SPECIES DEFINITION</div>
+      <div class="q-stem">Two groups of birds look very similar and live in the same forest. Scientists want to know if they are the same species or different species. <b>Which test would best answer this question?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'C')">Check whether the two groups eat the same food.</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'C')">Compare the size of their nests.</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'C')">Test whether the two groups can mate and produce fertile offspring.</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'C')">Check whether they have the same number of feathers.</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: C — Test whether they can mate and produce fertile offspring</div>
+        <div class="why"><b>Why:</b> The biological definition of a <b>species</b> is a group that can mate and produce <b>fertile</b> offspring. If the two bird groups can't successfully reproduce together (or their offspring are sterile), they are <b>different species</b> — even if they look identical.</div>
+        <div class="trap"><b>Common trap:</b> Looking similar, eating the same food, or living in the same place doesn't make organisms the same species. The key test is <b>reproduction with fertile offspring</b>. Horses and donkeys can mate, but mules (their offspring) are sterile — so horses and donkeys are different species.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q3: Why a trait becomes common -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 3 · WHY TRAITS SPREAD</div>
+      <div class="q-stem">In a population of moths, a new mutation appears that gives some moths darker wings. Over the next 50 years, the percentage of dark-winged moths in the population rises from 2% to 85%. <b>What is the most likely explanation?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'B')">Light-winged moths decided to become dark-winged.</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'B')">Dark-winged moths had a survival or reproduction advantage in their environment.</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'B')">The mutation spread because all moths started randomly.</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'B')">The environment had no effect on which moths survived.</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: B — Dark-winged moths had a survival or reproduction advantage</div>
+        <div class="why"><b>Why:</b> When a trait <b>rapidly becomes more common</b>, it's almost always because that trait helps individuals survive and reproduce in their environment. Dark wings might give camouflage on dark tree bark (like the real peppered moth example) — so dark moths survive predators and pass on the trait.</div>
+        <div class="trap"><b>Common trap:</b> Individual moths don't <i>decide</i> to change traits. What changes is the proportion of moths with each trait in the population, because better-adapted individuals reproduce more.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<!-- ════════════════ EXTINCTION ════════════════ -->
+<div class="category">EXTINCTION</div>
+
+<details>
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="term-pill">Extinction</span>
+    <span class="quick">When all members of a species die out.</span>
+  </summary>
+  <div class="term-body">
+    <p><b>Extinction</b> happens when <b>all</b> members of a species die out. Usually caused by big environmental changes:</p>
+    <div class="arrow-note">Loss of food source, climate change, new predators, habitat loss, asteroid impact, disease.</div>
+
+    <div class="gray-box">
+      <div class="gray-box-title">Extinction → Biodiversity (How Extinction Drives Evolution)</div>
+      <ul>
+        <li>When dominant species go extinct, <b>ecological niches</b> (jobs/roles in the environment) open up.</li>
+        <li>Surviving species evolve to fill those niches → over time, <b>new species form</b>.</li>
+        <li><b>Short-term effects</b> of an extinction event = environment changes (temperature drop, blocked sunlight, etc.)</li>
+        <li><b>Long-term effects</b> = surviving species diversify, rapid evolution, more biodiversity.</li>
+      </ul>
+    </div>
+
+    <div class="ex">ex.) An asteroid struck Earth ~66 million years ago → dinosaurs went extinct (short-term: blocked sunlight, temperature drop) → surviving mammals and birds diversified to fill empty niches (long-term: thousands of new bird and mammal species).</div>
+  </div>
+</details>
+
+<details class="check-yourself">
+  <summary>
+    <span class="chevron">▸</span>
+    <span class="check-pill">✓ Check Yourself</span>
+    <span class="quick">3 practice questions on extinction.</span>
+  </summary>
+  <div class="term-body">
+
+    <!-- Q1: Environmental change drives extinction & survival -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 1 · ENVIRONMENTAL CHANGE</div>
+      <div class="q-stem">A warming climate causes a mountain stream to dry up for several months each year. The native fish in the stream cannot survive without water year-round. However, a related fish species in nearby streams has a mutation that lets it survive in moist mud during dry months. <b>Which statement best supports the claim that environmental change can lead to extinction of some species and survival of others?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'C')">All fish species respond to environmental change in the same way.</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'C')">Climate change has no effect on fish populations.</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'C')">Species with helpful traits (like surviving in mud) can survive environmental change, while species without those traits may go extinct.</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'C')">Fish migrate to warmer climates to avoid extinction.</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: C — Species with helpful traits can survive while others go extinct</div>
+        <div class="why"><b>Why:</b> Environmental change selects for species that have traits suited to the new conditions. Fish with the mud-survival mutation make it through the dry season; fish without it die.</div>
+        <div class="trap"><b>Common trap:</b> Don't assume animals can just "migrate" or "adapt on demand." Survival depends on whether the population <i>already has</i> the helpful trait when the environment changes.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q2: Extinction opens niches -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 2 · EXTINCTION → BIODIVERSITY</div>
+      <div class="q-stem">A massive volcanic eruption wipes out 80% of all plant species on a continent. Over the next several million years, a few surviving plant species split into hundreds of new species filling many different habitats. <b>What best explains how this mass extinction led to greater biodiversity over time?</b></div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'C')">Extinct plants came back to life with new traits.</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'C')">Volcanoes always increase biodiversity.</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'C')">Extinction emptied ecological niches, and surviving species evolved to fill them.</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'C')">Plant species can interbreed across continents to create hybrids.</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: C — Extinction emptied ecological niches, and surviving species evolved to fill them</div>
+        <div class="why"><b>Why:</b> When dominant species disappear, the <b>ecological niches</b> (jobs/roles in the ecosystem) they occupied open up. Surviving species evolve over time to fill those empty niches, leading to many new species — the same way mammals diversified after the dinosaur extinction.</div>
+        <div class="trap"><b>Common trap:</b> A is wrong because <b>extinction is permanent</b> — extinct species don't return. New species form from <i>surviving</i> populations evolving, not from extinct ones reviving.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+    <!-- Q3: Short-term vs long-term effects -->
+    <div class="practice-q">
+      <div class="q-label">QUESTION 3 · SHORT-TERM vs. LONG-TERM</div>
+      <div class="q-stem">After a large meteor impact, which of the following would be classified as a <b>long-term biological effect</b> rather than a short-term environmental effect?</div>
+      <ul class="q-choices">
+        <li data-letter="A" onclick="checkAnswer(this, 'D')">Dust clouds block sunlight for several years.</li>
+        <li data-letter="B" onclick="checkAnswer(this, 'D')">Earth's average temperature drops suddenly.</li>
+        <li data-letter="C" onclick="checkAnswer(this, 'D')">Forest fires burn across continents within days.</li>
+        <li data-letter="D" onclick="checkAnswer(this, 'D')">Over millions of years, surviving mammals diversify into many new species.</li>
+      </ul>
+      <div class="answer">
+        <div class="correct">Answer: D — Surviving mammals diversify into many new species over millions of years</div>
+        <div class="why"><b>Why:</b> <b>Short-term environmental effects</b> happen quickly to the physical environment (temperature drops, blocked sunlight, fires). <b>Long-term biological effects</b> happen over much longer timescales and involve <i>living organisms</i> evolving — like new species forming over millions of years.</div>
+        <div class="trap"><b>Common trap:</b> Watch the timescale. Anything happening in <i>days, weeks, or years</i> after the event is short-term environmental. Anything involving <i>new species forming or populations evolving</i> over thousands or millions of years is long-term biological.</div>
+        <button class="try-again-btn" onclick="resetQuestion(this)">↻ Try again</button>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<div class="footer">
+  Evolution Cheat Sheet · Tap any term to expand · Built for student review
+</div>
+
+<script>
+  function expandAll() {
+    document.querySelectorAll('details').forEach(d => d.open = true);
+  }
+  function collapseAll() {
+    document.querySelectorAll('details').forEach(d => d.open = false);
+  }
+
+  function checkAnswer(li, correctLetter) {
+    const ul = li.parentElement;
+    // Don't allow re-clicking once answered
+    if (ul.classList.contains('answered')) return;
+
+    const picked = li.getAttribute('data-letter');
+    const answerBox = ul.parentElement.querySelector('.answer');
+
+    ul.classList.add('answered');
+
+    if (picked === correctLetter) {
+      li.classList.add('selected-correct');
+    } else {
+      li.classList.add('selected-wrong');
+      // also highlight the correct one
+      ul.querySelectorAll('li').forEach(item => {
+        if (item.getAttribute('data-letter') === correctLetter) {
+          item.classList.add('show-correct');
+        }
+      });
+    }
+
+    if (answerBox) answerBox.classList.add('shown');
+  }
+
+  function resetQuestion(btn) {
+    const practiceQ = btn.closest('.practice-q');
+    const ul = practiceQ.querySelector('.q-choices');
+    const answerBox = practiceQ.querySelector('.answer');
+    ul.classList.remove('answered');
+    ul.querySelectorAll('li').forEach(item => {
+      item.classList.remove('selected-correct', 'selected-wrong', 'show-correct');
+    });
+    if (answerBox) answerBox.classList.remove('shown');
+  }
+</script>
+
+</body>
+</html>
